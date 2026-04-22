@@ -1,0 +1,74 @@
+<mvc:View
+    controllerName="app.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+
+    <f:DynamicPage>
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Name Compatibility Calculator"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox class="sapUiMediumMargin" width="400px">
+
+                <Panel headerText="Enter Names">
+
+                    <VBox class="sapUiSmallMargin">
+
+                        <Input id="maleInput" placeholder="Male Name"/>
+
+                        <Input id="femaleInput" placeholder="Female Name"/>
+
+                        <Button
+                            text="Check Compatibility"
+                            type="Emphasized"
+                            press="onCheck"/>
+
+                    </VBox>
+
+                </Panel>
+
+                <Panel headerText="Result" class="sapUiMediumMarginTop">
+
+                    <VBox>
+                        <Text id="resultText"/>
+                        <ProgressIndicator id="progress" percentValue="0"/>
+                    </VBox>
+
+                </Panel>
+
+                <Table
+                    id="historyTable"
+                    headerText="History"
+                    items="{/History}">
+
+                    <columns>
+                        <Column><Text text="Male"/></Column>
+                        <Column><Text text="Female"/></Column>
+                        <Column><Text text="%"/></Column>
+                        <Column><Text text="Verdict"/></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{maleName}"/>
+                                <Text text="{femaleName}"/>
+                                <Text text="{percentage}"/>
+                                <Text text="{verdict}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+
+</mvc:View>

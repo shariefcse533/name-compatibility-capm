@@ -1,0 +1,36 @@
+{
+  "sap.app": {
+    "id": "app",
+    "type": "application",
+    "title": "Name Compatibility"
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "app.view.Main",
+      "type": "XML"
+    },
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.f": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/name-service/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  }
+}

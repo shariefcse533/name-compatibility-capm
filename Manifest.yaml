@@ -1,0 +1,40 @@
+ID: name-compatibility
+_schema-version: "3.1"
+version: 1.0.0
+
+modules:
+
+  - name: name-srv
+    type: nodejs
+    path: .
+    requires:
+      - name: name-db
+      - name: name-auth
+    provides:
+      - name: srv-api
+        properties:
+          url: ${default-url}
+    parameters:
+      memory: 256M
+      disk-quota: 512M
+
+  - name: name-db-deployer
+    type: hdb
+    path: db
+    requires:
+      - name: name-db
+
+resources:
+
+  - name: name-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: name-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: xs-security.json

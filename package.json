@@ -1,0 +1,21 @@
+{
+  "name": "zaa_en_ui5",
+  "version": "1.0.0",
+  "description": "Welcome to your new CAP project.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "cds": {
+  "requires": {
+    "db": { "kind": "hana" }
+  },
+  "folders": {
+    "app": "app"
+  }
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
